@@ -35,6 +35,8 @@ def new(doc: dict, attachments: list[dict] = []):
     doc["doctype"] = "HD Ticket"
     doc["via_customer_portal"] = bool(frappe.session.user)
     doc["attachments"] = attachments
+    if not is_agent():
+        doc.pop("raised_by", None)
     d = frappe.get_doc(doc).insert()
     return d
 

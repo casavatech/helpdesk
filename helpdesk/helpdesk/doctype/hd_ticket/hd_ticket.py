@@ -256,7 +256,10 @@ class HDTicket(Document):
         self.ticket_type = ticket_type
 
     def set_raised_by(self):
-        self.raised_by = self.raised_by or frappe.session.user
+        if not is_agent():
+            self.raised_by = frappe.session.user
+        else:
+            self.raised_by = self.raised_by or frappe.session.user
 
     def set_contact(self):
         email_id = parseaddr(self.raised_by)[1]
